@@ -8,7 +8,7 @@ import asyncio
 import logging
 from typing import Any
 
-from acp import PROTOCOL_VERSION, Client, connect_to_agent, text_block, update_agent_message
+from acp import PROTOCOL_VERSION, Client, connect_to_agent
 from acp.core import ClientSideConnection
 from acp.schema import (
     AgentMessageChunk,
@@ -17,6 +17,7 @@ from acp.schema import (
     TextContentBlock,
 )
 
+from codeoptix.acp._compat import text_block, update_agent_message
 from codeoptix.acp.code_extractor import extract_all_code, extract_code_from_message
 from codeoptix.acp.registry import ACPAgentRegistry
 from codeoptix.evaluation import EvaluationEngine

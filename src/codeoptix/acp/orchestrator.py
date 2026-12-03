@@ -3,8 +3,7 @@
 import logging
 from typing import Any
 
-from acp import text_block
-
+from codeoptix.acp._compat import text_block
 from codeoptix.acp.code_extractor import extract_code_from_message, extract_code_from_text
 from codeoptix.acp.registry import ACPAgentRegistry
 from codeoptix.evaluation import EvaluationEngine
