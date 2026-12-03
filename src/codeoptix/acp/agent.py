@@ -12,8 +12,6 @@ from acp import (
     InitializeResponse,
     NewSessionResponse,
     PromptResponse,
-    text_block,
-    update_agent_message,
 )
 from acp.interfaces import Client
 from acp.schema import (
@@ -29,6 +27,7 @@ from acp.schema import (
     TextContentBlock,
 )
 
+from codeoptix.acp._compat import text_block, update_agent_message
 from codeoptix.acp.code_extractor import extract_code_from_text
 from codeoptix.adapters.base import AgentOutput
 from codeoptix.evaluation import EvaluationEngine

@@ -14,7 +14,6 @@ from acp import (
     Client,
     RequestError,
     connect_to_agent,
-    text_block,
 )
 from acp.core import ClientSideConnection
 from acp.schema import (
@@ -27,6 +26,7 @@ from acp.schema import (
     WriteTextFileResponse,
 )
 
+from codeoptix.acp._compat import text_block
 from codeoptix.acp.code_extractor import extract_all_code, extract_code_from_text
 from codeoptix.adapters.base import AgentAdapter, AgentOutput
 

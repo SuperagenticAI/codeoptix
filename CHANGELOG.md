@@ -19,6 +19,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Security
 
+## [0.1.5] - 2026-12-03
+
+### Changed
+- Refreshed `uv.lock`: agent-client-protocol 0.7.0 to 1.1.0, litellm 1.80.11 to 1.112.1, anthropic 0.75.0 to 2.16.0, openai 2.14.0 to 3.63.0, google-genai 1.56.0 to 3.7.0, plus transitive updates. `gepa` stays at 0.1.4 (still latest).
+
+### Fixed
+- Compatible with agent-client-protocol 1.x, which removed `text_block` and `update_agent_message` from the top-level `acp` package. CodeOptiX now builds these from `acp.schema` (works on 0.7 and 1.x). Fresh installs previously failed to import the CLI and ACP modules.
+
 ## [0.1.4] - 2026-09-10
 
 ### Changed
