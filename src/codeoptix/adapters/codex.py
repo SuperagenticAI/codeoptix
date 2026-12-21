@@ -156,10 +156,10 @@ Best practices:
         Execute Codex CLI via subprocess and parse JSONL output.
 
         This follows the pattern from the TypeScript SDK, using `codex exec`
-        with `--experimental-json` flag to get structured output.
+        with `--json` flag to get structured output.
         """
         # Build command arguments
-        cmd = [self.codex_path, "exec", "--experimental-json"]
+        cmd = [self.codex_path, "exec", "--json"]
 
         # Add model if specified
         if self.model:

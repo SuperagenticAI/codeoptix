@@ -19,6 +19,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Security
 
+## [0.1.6] - 2026-12-21
+
+### Changed
+- Updated `CodexAdapter` to use the stable `codex exec --json` flag instead of the legacy `--experimental-json` alias.
+- Updated default Gemini model in `GoogleClient` and `GeminiCLIAdapter` from deprecated `gemini-2.0-flash-exp` to `gemini-2.5-flash`.
+- Refreshed `uv.lock`: anthropic 2.16.0 to 2.23.0, openai 3.63.0 to 3.74.1, google-genai 3.7.0 to 3.12.0, litellm 1.112.1 to 1.114.2, plus transitive updates. `gepa` stays at 0.1.4 and `agent-client-protocol` stays at 1.1.0.
+
 ## [0.1.5] - 2026-12-03
 
 ### Changed

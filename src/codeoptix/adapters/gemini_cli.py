@@ -37,7 +37,7 @@ class GeminiCLIAdapter(AgentAdapter):
         self.api_key = (
             llm_config.get("api_key") or os.getenv("GOOGLE_API_KEY") or os.getenv("GEMINI_API_KEY")
         )
-        self.model = llm_config.get("model", "gemini-2.0-flash-exp")
+        self.model = llm_config.get("model", "gemini-2.5-flash")
 
         # Gemini CLI path (defaults to system PATH)
         self.gemini_path = config.get("gemini_path") or self._find_gemini_path()

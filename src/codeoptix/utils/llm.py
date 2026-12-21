@@ -145,7 +145,7 @@ class GoogleClient(LLMClient):
     def chat_completion(
         self,
         messages: list[dict[str, str]],
-        model: str = "gemini-2.0-flash-exp",
+        model: str = "gemini-2.5-flash",
         temperature: float = 1.0,
         max_tokens: int | None = None,
         **kwargs: Any,
