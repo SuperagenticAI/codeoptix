@@ -1,6 +1,15 @@
 """Tests for LLM client utilities."""
 
-from codeoptix.utils.llm import LLMProvider, create_llm_client
+from unittest.mock import MagicMock, patch
+
+from codeoptix.utils.llm import (
+    AnthropicClient,
+    GoogleClient,
+    LLMProvider,
+    OllamaClient,
+    OpenAIClient,
+    create_llm_client,
+)
 from tests.conftest import MockLLMClient
 
 
@@ -35,13 +44,33 @@ class TestLLMClient:
         assert LLMProvider.ANTHROPIC == "anthropic"
         assert LLMProvider.OPENAI == "openai"
         assert LLMProvider.GOOGLE == "google"
+        assert LLMProvider.OLLAMA == "ollama"
 
-    def test_create_llm_client_structure(self):
-        """Test create_llm_client function structure."""
-        # This will fail without API key, but tests that function exists
-        try:
+    def test_create_llm_client_providers(self):
+        """Test create_llm_client constructs each provider without TypeError and sets model."""
+        with patch("codeoptix.utils.llm.anthropic.Anthropic", return_value=MagicMock()):
+            client = create_llm_client(LLMProvider.ANTHROPIC, api_key="test-key")
+            assert isinstance(client, AnthropicClient)
+            assert client.model == "claude-sonnet-5-6"
+            assert "claude-opus-5-6" in client.get_available_models()
+            assert "claude-sonnet-5-6" in client.get_available_models()
+
+            custom = create_llm_client(
+                LLMProvider.ANTHROPIC, api_key="test-key", model="claude-opus-5-6"
+            )
+            assert custom.model == "claude-opus-5-6"
+
+        with patch("codeoptix.utils.llm.openai.OpenAI", return_value=MagicMock()):
             client = create_llm_client(LLMProvider.OPENAI, api_key="test-key")
-            assert client is not None
-        except Exception:
-            # Expected if API key is invalid - just test structure exists
-            pass
+            assert isinstance(client, OpenAIClient)
+            assert client.model == "gpt-5.2"
+
+        with patch("codeoptix.utils.llm.genai.Client", return_value=MagicMock()):
+            client = create_llm_client(LLMProvider.GOOGLE, api_key="test-key")
+            assert isinstance(client, GoogleClient)
+            assert client.model == "gemini-2.5-flash"
+
+        with patch.object(OllamaClient, "_verify_connection", return_value=None):
+            client = create_llm_client(LLMProvider.OLLAMA)
+            assert isinstance(client, OllamaClient)
+            assert client.model == "llama3.1"

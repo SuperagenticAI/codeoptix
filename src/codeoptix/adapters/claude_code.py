@@ -59,8 +59,8 @@ class ClaudeCodeAdapter(AgentAdapter):
         if provider == LLMProvider.OLLAMA:
             self.model = llm_config.get("model", "llama3.1:8b")
         else:
-            # Use current Claude Code default model (claude-opus-4-5-20251101)
-            self.model = llm_config.get("model", "claude-opus-4-5-20251101")
+            # Use current Claude Code default model (claude-opus-5-6)
+            self.model = llm_config.get("model", "claude-opus-5-6")
         self.temperature = llm_config.get("temperature", 1.0)
         self.max_tokens = llm_config.get("max_tokens", 4096)
 

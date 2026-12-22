@@ -29,7 +29,7 @@ class LLMClient(ABC):
     def chat_completion(
         self,
         messages: list[dict[str, str]],
-        model: str,
+        model: str | None = None,
         temperature: float = 1.0,
         max_tokens: int | None = None,
         **kwargs: Any,
@@ -44,14 +44,15 @@ class LLMClient(ABC):
 class AnthropicClient(LLMClient):
     """Anthropic Claude client."""
 
-    def __init__(self, api_key: str | None = None):
+    def __init__(self, api_key: str | None = None, model: str | None = None):
         """Initialize Anthropic client."""
         self.client = anthropic.Anthropic(api_key=api_key)
+        self.model = model or "claude-opus-5-6"
 
     def chat_completion(
         self,
         messages: list[dict[str, str]],
-        model: str = "claude-opus-4-5-20251101",
+        model: str | None = None,
         temperature: float = 1.0,
         max_tokens: int | None = None,
         **kwargs: Any,
@@ -73,7 +74,7 @@ class AnthropicClient(LLMClient):
                 anthropic_messages.append({"role": "assistant", "content": content})
 
         response = self.client.messages.create(
-            model=model,
+            model=model or self.model,
             max_tokens=max_tokens or 4096,
             temperature=temperature,
             system=system_message,
@@ -91,32 +92,37 @@ class AnthropicClient(LLMClient):
     def get_available_models(self) -> list[str]:
         """Get available Anthropic models."""
         return [
+            "claude-opus-5-6",
+            "claude-sonnet-5-6",
             "claude-opus-4-5-20251101",
             "claude-sonnet-4-5-20251101",
             "claude-haiku-4-5-20251101",
-            "claude-3-5-sonnet-20241022",
-            "claude-3-5-haiku-20241022",
         ]
 
 
 class OpenAIClient(LLMClient):
     """OpenAI GPT client."""
 
-    def __init__(self, api_key: str | None = None):
+    def __init__(self, api_key: str | None = None, model: str | None = None):
         """Initialize OpenAI client."""
         self.client = openai.OpenAI(api_key=api_key)
+        self.model = model or "gpt-5.2"
 
     def chat_completion(
         self,
         messages: list[dict[str, str]],
-        model: str = "gpt-5.2",
+        model: str | None = None,
         temperature: float = 1.0,
         max_tokens: int | None = None,
         **kwargs: Any,
     ) -> str:
         """Generate a chat completion using OpenAI."""
         response = self.client.chat.completions.create(
-            model=model, messages=messages, temperature=temperature, max_tokens=max_tokens, **kwargs
+            model=model or self.model,
+            messages=messages,
+            temperature=temperature,
+            max_tokens=max_tokens,
+            **kwargs,
         )
 
         if response.choices and len(response.choices) > 0:
@@ -137,15 +143,16 @@ class OpenAIClient(LLMClient):
 class GoogleClient(LLMClient):
     """Google Gemini client using google-genai SDK."""
 
-    def __init__(self, api_key: str | None = None):
+    def __init__(self, api_key: str | None = None, model: str | None = None):
         """Initialize Google client."""
         # Use the new google-genai Client API
         self.client = genai.Client(api_key=api_key) if api_key else genai.Client()
+        self.model = model or "gemini-2.5-flash"
 
     def chat_completion(
         self,
         messages: list[dict[str, str]],
-        model: str = "gemini-2.5-flash",
+        model: str | None = None,
         temperature: float = 1.0,
         max_tokens: int | None = None,
         **kwargs: Any,
@@ -177,7 +184,7 @@ class GoogleClient(LLMClient):
 
         # Generate content using the new API
         response = self.client.models.generate_content(
-            model=model,
+            model=model or self.model,
             contents=contents,
             config=config_dict,
         )
@@ -219,6 +226,7 @@ class OllamaClient(LLMClient):
 
         api_key is unused but kept for interface compatibility.
         """
+        self.model = model
         base = os.getenv("OLLAMA_BASE_URL", "http://localhost:11434")
         # Normalize: strip trailing slash
         self.base_url = base.rstrip("/")
@@ -242,7 +250,7 @@ class OllamaClient(LLMClient):
     def chat_completion(
         self,
         messages: list[dict[str, str]],
-        model: str = "llama3.1",
+        model: str | None = None,
         temperature: float = 1.0,
         max_tokens: int | None = None,
         **kwargs: Any,
@@ -250,7 +258,7 @@ class OllamaClient(LLMClient):
         """Generate a chat completion using a local Ollama model."""
         # Use Ollama's chat API which properly handles chat messages
         payload = {
-            "model": model,
+            "model": model or self.model,
             "messages": messages,  # Pass messages directly
             "stream": False,
             "options": {
@@ -324,11 +332,11 @@ def create_llm_client(
 ) -> LLMClient:
     """Factory function to create an LLM client."""
     if provider == LLMProvider.ANTHROPIC:
-        return AnthropicClient(api_key=api_key, model=model or "claude-3-5-sonnet-20241022")
+        return AnthropicClient(api_key=api_key, model=model or "claude-sonnet-5-6")
     if provider == LLMProvider.OPENAI:
-        return OpenAIClient(api_key=api_key, model=model or "gpt-4o")
+        return OpenAIClient(api_key=api_key, model=model or "gpt-5.2")
     if provider == LLMProvider.GOOGLE:
-        return GoogleClient(api_key=api_key, model=model or "gemini-1.5-pro")
+        return GoogleClient(api_key=api_key, model=model or "gemini-2.5-flash")
     if provider == LLMProvider.OLLAMA:
         return OllamaClient(model=model or "llama3.1")
     raise ValueError(f"Unsupported provider: {provider}")

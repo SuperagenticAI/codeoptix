@@ -19,6 +19,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Security
 
+## [0.1.7] - 2026-12-22
+
+### Fixed
+- Fixed `create_llm_client()` raising `TypeError` for Anthropic, OpenAI, and Google providers by accepting and storing `model` on `AnthropicClient`, `OpenAIClient`, `GoogleClient`, and `OllamaClient`, and using it as the default in `chat_completion()`.
+
+### Changed
+- Updated Anthropic defaults and available models to Claude 5.6 (`claude-opus-5-6`, `claude-sonnet-5-6`) across `AnthropicClient`, `create_llm_client()`, `ClaudeCodeAdapter`, and `LLMConfig`, matching `anthropic` 2.24.0 and Claude Code 2.1.354.
+- Updated `create_llm_client()` default models for OpenAI (`gpt-5.2`) and Google (`gemini-2.5-flash`) to match client defaults.
+- Refreshed `uv.lock`: `anthropic` 2.23.0 to 2.24.0, plus transitive updates (`boto3`/`botocore` 1.45.6, `s3transfer` 0.19.5, `hyperframe` 6.2.1).
+
 ## [0.1.6] - 2026-12-21
 
 ### Changed

@@ -14,7 +14,7 @@ class LLMConfig(BaseModel):
     provider: str = Field(
         default="anthropic", description="LLM provider (anthropic, openai, google)"
     )
-    model: str = Field(default="claude-opus-4-5-20251101", description="Model name")
+    model: str = Field(default="claude-opus-5-6", description="Model name")
     api_key: str | None = Field(default=None, description="API key (or use environment variable)")
     temperature: float = Field(default=1.0, description="Temperature for generation")
     max_tokens: int | None = Field(default=None, description="Max tokens")
