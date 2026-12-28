@@ -19,6 +19,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Security
 
+## [0.1.8] - 2026-12-28
+
+### Fixed
+- Fixed `CodeOptiXAgent.prompt()` building an invalid `PromptResponse(stop_reason="error")` when no client is connected, which raised a pydantic `ValidationError`. It now raises an ACP `RequestError` (internal error, -32603).
+
+### Changed
+- Refreshed `uv.lock` for `agent-client-protocol` 1.2.0 (strict local schema validation by default, schema-v1.39.1), `anthropic` 2.25.0, `openai` 3.76.1, and `litellm` 1.115.1, plus transitive updates. Test suite verified against the new versions.
+
 ## [0.1.7] - 2026-12-22
 
 ### Fixed

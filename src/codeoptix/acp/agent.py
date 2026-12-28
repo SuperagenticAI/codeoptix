@@ -13,6 +13,7 @@ from acp import (
     NewSessionResponse,
     PromptResponse,
 )
+from acp.exceptions import RequestError
 from acp.interfaces import Client
 from acp.schema import (
     AudioContentBlock,
@@ -121,7 +122,7 @@ class CodeOptiXAgent(Agent):
         This is where CodeOptiX performs quality engineering on the request.
         """
         if not self._conn:
-            return PromptResponse(stop_reason="error", error="Not connected to client")
+            raise RequestError.internal_error({"message": "Not connected to client"})
 
         # Extract text from prompt blocks
         prompt_text = ""
